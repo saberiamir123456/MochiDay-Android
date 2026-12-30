@@ -1,5 +1,5 @@
-
 <?xml version="1.0" encoding="utf-8"?>
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -11,10 +11,7 @@
         android:label="MochiDay"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
-<receiver
-    android:name=".notifications.ReminderReceiver"
-    android:enabled="true"
-    android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -25,6 +22,11 @@
             </intent-filter>
 
         </activity>
+
+        <receiver
+            android:name=".notifications.ReminderReceiver"
+            android:enabled="true"
+            android:exported="false" />
 
     </application>
 
