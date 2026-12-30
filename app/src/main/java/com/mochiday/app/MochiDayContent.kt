@@ -11,7 +11,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.mochiday.app.data.MochiViewModel
+import com.mochiday.app.notifications.ReminderScheduler
 import com.mochiday.app.ui.MochiScreen
 import com.mochiday.app.ui.components.MochiBottomNavigation
 import com.mochiday.app.ui.components.ScreenTransition
@@ -26,6 +28,8 @@ fun MochiDayContent(
     viewModel: MochiViewModel,
     isPersian: Boolean
 ) {
+    val context = LocalContext.current
+
     var currentScreen by remember {
         mutableStateOf(MochiScreen.HOME)
     }
@@ -80,13 +84,44 @@ fun MochiDayContent(
                         ReminderScreen(
                             reminders = reminders,
                             isPersian = isPersian,
+
                             onAddReminder = { reminder ->
                                 viewModel.addReminder(reminder)
+
+                                ReminderScheduler.schedule(
+                                    context = context,
+                                    notificationId = reminder.id.hashCode(),
+                                    title = reminder.title,
+                                    message = reminder.description,
+                                    triggerAtMillis = reminder.dateTimeMillis
+                                )
                             },
+
                             onDeleteReminder = { id ->
+                                ReminderScheduler.cancel(
+                                    context = context,
+                                    notificationId = id.hashCode()
+                                )
+
                                 viewModel.deleteReminder(id)
                             },
+
                             onUpdateReminder = { reminder ->
+                                if (reminder.isCompleted) {
+                                    ReminderScheduler.cancel(
+                                        context = context,
+                                        notificationId = reminder.id.hashCode()
+                                    )
+                                } else {
+                                    ReminderScheduler.schedule(
+                                        context = context,
+                                        notificationId = reminder.id.hashCode(),
+                                        title = reminder.title,
+                                        message = reminder.description,
+                                        triggerAtMillis = reminder.dateTimeMillis
+                                    )
+                                }
+
                                 viewModel.updateReminder(reminder)
                             }
                         )
