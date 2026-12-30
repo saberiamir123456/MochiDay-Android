@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-
+import androidx.compose.runtime.mutableStateOf
 @Composable
 fun TimerScreen(isPersian: Boolean) {
     var selectedMinutes by remember { mutableIntStateOf(25) }
