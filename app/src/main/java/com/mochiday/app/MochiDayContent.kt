@@ -66,7 +66,13 @@ fun MochiDayContent(
                     MochiScreen.SCHOOL -> {
                         SchoolScreen(
                             subjects = subjects,
-                            isPersian = isPersian
+                            isPersian = isPersian,
+                            onAddSubject = { subject ->
+                                viewModel.addSubject(subject)
+                            },
+                            onDeleteSubject = { id ->
+                                viewModel.deleteSubject(id)
+                            }
                         )
                     }
 
