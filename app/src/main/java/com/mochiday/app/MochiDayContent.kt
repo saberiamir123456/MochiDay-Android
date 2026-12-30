@@ -79,7 +79,16 @@ fun MochiDayContent(
                     MochiScreen.REMINDERS -> {
                         ReminderScreen(
                             reminders = reminders,
-                            isPersian = isPersian
+                            isPersian = isPersian,
+                            onAddReminder = { reminder ->
+                                viewModel.addReminder(reminder)
+                            },
+                            onDeleteReminder = { id ->
+                                viewModel.deleteReminder(id)
+                            },
+                            onUpdateReminder = { reminder ->
+                                viewModel.updateReminder(reminder)
+                            }
                         )
                     }
 
