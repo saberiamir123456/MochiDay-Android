@@ -17,19 +17,16 @@ fun ScreenTransition(
     AnimatedContent(
         targetState = targetState,
         transitionSpec = {
-            (
-                fadeIn() +
-                    slideInHorizontally(
-                        initialOffsetX = { it / 12 }
-                    )
-            ).togetherWith(
-                fadeOut() +
-                    slideOutHorizontally(
-                        targetOffsetX = { -it / 12 }
-                    )
+            (fadeIn() + slideInHorizontally(
+                initialOffsetX = { it / 12 }
+            )).togetherWith(
+                fadeOut() + slideOutHorizontally(
+                    targetOffsetX = { -it / 12 }
+                )
             )
         },
-        label = "screen_transition",
-        content = content
-    )
+        label = "screen_transition"
+    ) { screen ->
+        content(screen)
+    }
 }
