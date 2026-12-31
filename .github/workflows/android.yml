@@ -1,10 +1,5 @@
-name: Build MochiDay Android
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+      - name: Build APK
+        run: gradle --no-daemon :app:assembleDebug
 
 jobs:
   build:
